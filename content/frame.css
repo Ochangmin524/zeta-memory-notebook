@@ -1,0 +1,65 @@
+/* 핀 버튼. 위치(left/top)는 frame.js의 placeButton이 말풍선 옆으로 잡는다.
+   마우스를 안 올려도 흐리게 보여서 찾을 수 있고, 올리면 또렷해진다. */
+[data-index][data-key] > .zmp-pin {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 5;
+  border: 0;
+  border-radius: 8px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.3;
+  filter: grayscale(1);
+  transition: opacity 0.15s;
+}
+[data-index][data-key]:hover > .zmp-pin {
+  opacity: 0.9;
+}
+[data-index][data-key] > .zmp-pin.zmp-on {
+  opacity: 1;
+  filter: none;
+  background: rgba(124, 58, 237, 0.7);
+}
+
+/* 줄 단위 핀 버튼 */
+.zmp-line {
+  position: fixed;
+  z-index: 9999;
+  border: 0;
+  border-radius: 8px;
+  padding: 1px 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+  user-select: none;
+}
+.zmp-line.zmp-on {
+  background: rgba(124, 58, 237, 0.9);
+}
+.zmp-line[hidden] {
+  display: none;
+}
+
+/* 알림 */
+.zmp-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  max-width: 90%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.95);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}

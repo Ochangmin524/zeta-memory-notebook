@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "zeta DOM probe (진단용)",
+  "version": "0.1.0",
+  "description": "제타 채팅 iframe 안의 DOM 구조를 기록한다. 화면은 바꾸지 않는다.",
+  "content_scripts": [
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "js": ["frame.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://zeta-ai.io/*"],
+      "js": ["top.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

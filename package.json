@@ -1,0 +1,8 @@
+{
+  "name": "zeta-memory-pin",
+  "private": true,
+  "description": "제타 채팅 대사에 핀을 꽂아 모으고, 골라서 입력창에 다시 넣는 크롬 확장",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "제타 기억 수첩",
+  "version": "0.1.0",
+  "description": "제타 채팅 대사에 핀을 꽂아 모아 두고, AI가 잊었을 때 골라서 입력창에 다시 넣는다.",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["https://zeta-ai.io/*", "https://frame.pingpong.ai/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "제타 기억 수첩 열기" },
+  "side_panel": { "default_path": "sidepanel/panel.html" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "기억 수첩 열기"
+    },
+    "insert-auto-pins": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "🔁 켠 핀을 입력창에 넣기"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "js": ["lib/core.js", "content/selectors.js", "content/frame.js"],
+      "css": ["content/frame.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://zeta-ai.io/*"],
+      "js": ["content/selectors.js", "content/top.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

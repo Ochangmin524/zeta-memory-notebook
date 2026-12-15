@@ -14,7 +14,7 @@
       "description": "기억 수첩 열기"
     },
     "insert-auto-pins": {
-      "suggested_key": { "default": "Alt+Shift+R" },
+      "suggested_key": { "default": "Alt+Shift+K" },
       "description": "🔁 켠 핀을 입력창에 넣기"
     }
   },

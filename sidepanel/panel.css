@@ -286,11 +286,14 @@ ul {
   display: flex;
   gap: 2px;
   margin-left: auto;
+}
+/* 꺼진 도구만 흐리게 두고, 켜진 🔁은 늘 진하게 보인다 */
+.tools .icon:not(.on) {
   opacity: 0.35;
   transition: opacity 0.15s;
 }
-.pin:hover .tools,
-.pin:focus-within .tools {
+.pin:hover .tools .icon,
+.pin:focus-within .tools .icon {
   opacity: 1;
 }
 .icon {
@@ -308,8 +311,12 @@ ul {
   color: var(--text);
 }
 .icon.on {
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #a78bfa;
+}
+.mark.auto {
   background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--character);
 }
 .icon.danger:hover {
   background: rgba(239, 68, 68, 0.2);
@@ -371,12 +378,13 @@ ul {
   border-top: 1px solid var(--line);
   font-size: 13px;
 }
-.card .row.remind {
-  justify-content: flex-start;
-  align-items: flex-start;
+.card .toggle {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
 }
-.card .row.remind input[type='checkbox'] {
-  margin-top: 4px;
+.card .toggle input {
   accent-color: var(--accent);
 }
 .card select,

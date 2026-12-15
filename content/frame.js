@@ -248,7 +248,7 @@ function onSent() {
   send({ type: 'sent' }, (res) => {
     if (!res || !res.due) return;
     const result = insertIntoInput(res.autoMemory);
-    if (result.ok) toast(`자동 리마인드: ${res.remind.every}번째 메시지라 기억을 입력창에 채워 뒀어요`);
+    if (result.ok) toast(`자동 리마인드: ${res.sentCount}번째 메시지라 다음 입력창에 기억을 채워 뒀어요`);
   });
 }
 

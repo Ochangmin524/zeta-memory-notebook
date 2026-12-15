@@ -40,16 +40,12 @@
           <span>넣을 때 형식</span>
           <select id="format"></select>
         </label>
-        <label class="row remind">
-          <input type="checkbox" id="remind-on" />
-          <span>
-            <input type="number" id="remind-every" min="1" max="50" /> 번째 메시지마다 <b>🔁 켠 핀</b>을 입력창에 미리 채우기
-          </span>
-        </label>
+        <div class="row remind">
+          <label class="toggle"><input type="checkbox" id="remind-on" /> 자동 리마인드</label>
+          <span><input type="number" id="remind-every" min="1" max="50" /> 번째 메시지마다</span>
+        </div>
         <p id="remind-info" class="muted small"></p>
-        <p class="muted small">
-          단축키 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> 수첩 열기 · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> 🔁 켠 핀 넣기
-        </p>
+        <p id="shortcuts" class="muted small"></p>
       </details>
     </main>
 

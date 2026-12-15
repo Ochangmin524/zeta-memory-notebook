@@ -144,6 +144,7 @@ function pinItem(p) {
   meta.append(who, tagSelect(p));
   if (p.partial) meta.append(mark('한 줄', '말풍선에서 한 줄만 핀했어요'));
   if (p.note) meta.append(mark('다듬음', `원문: ${p.text}`));
+  if (p.auto) meta.append(mark('🔁 자동', '자동 리마인드 때 입력창에 채워지는 핀이에요'));
 
   const text = document.createElement('p');
   text.textContent = memoryOf(p);
@@ -184,7 +185,7 @@ function pinItem(p) {
 
 function mark(label, title) {
   const m = document.createElement('span');
-  m.className = 'mark';
+  m.className = label.startsWith('🔁') ? 'mark auto' : 'mark';
   m.textContent = label;
   m.title = title;
   return m;
@@ -341,18 +342,20 @@ function renderRemind() {
   const autoCount = current.pins.filter((p) => p.auto).length;
   const left = r.every - (current.sent % r.every);
   $('remind-info').textContent = !r.enabled
-    ? `🔁 켠 핀 ${autoCount}개`
+    ? `꺼져 있어요. 켜면 🔁 켠 핀 ${autoCount}개를 N번째 메시지마다 입력창에 미리 채워요.`
     : autoCount === 0
       ? '핀 옆 🔁을 눌러 자동으로 넣을 핀을 골라 주세요.'
       : `🔁 켠 핀 ${autoCount}개 · 이 방에서 보낸 메시지 ${current.sent}개 · 다음 리마인드까지 ${left}개`;
 }
 
 function saveRemind() {
-  const every = Math.min(50, Math.max(1, parseInt($('remind-every').value, 10) || DEFAULT_REMIND.every));
+  const n = parseInt($('remind-every').value, 10);
+  if (!n) return; // 지우고 새로 쓰는 중(빈 칸)에는 저장하지 않는다
+  const every = Math.min(50, Math.max(1, n));
   bg({ type: 'set-remind', remind: { enabled: $('remind-on').checked, every } });
 }
 $('remind-on').addEventListener('change', saveRemind);
-$('remind-every').addEventListener('change', saveRemind);
+$('remind-every').addEventListener('input', saveRemind); // 칸 밖을 누르지 않아도 바로 저장
 
 // ---------- 내보내기 ----------
 
@@ -394,6 +397,17 @@ for (const [value, label] of Object.entries(FORMATS)) {
   $('format').appendChild(o);
 }
 $('format').addEventListener('change', (e) => chrome.runtime.sendMessage({ type: 'set-format', format: e.target.value }));
+
+// ---------- 단축키 안내 ----------
+// manifest의 추천 키는 크롬 기본 단축키와 겹치면 지정되지 않는다. 그래서 실제 지정된 키를 읽어 보여 준다.
+
+chrome.commands.getAll((commands) => {
+  const label = { _execute_action: '수첩 열기', 'insert-auto-pins': '🔁 켠 핀 넣기' };
+  const parts = commands
+    .filter((c) => label[c.name])
+    .map((c) => `${c.shortcut || '지정 안 됨'} ${label[c.name]}`);
+  $('shortcuts').textContent = `단축키: ${parts.join(' · ')} (chrome://extensions/shortcuts에서 변경)`;
+});
 
 // ---------- 다시 그리기 ----------
 
